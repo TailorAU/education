@@ -106,7 +106,15 @@ The standalone education build is secret-free. Family tests that exercise the
 encrypted vault require `SPARK_VAULT_PW`; privacy and security coverage must
 not be weakened or supplied with a committed password.
 
-Product agents may deploy the unified export and complete the
-`education.tailor.au` DNS/hosting cutover when credentials or CI access are
-available. GitHub repository rename remains an owner-controlled operation.
-Do not commit deployment secrets into this repository.
+The unified export deploys to Azure Static Web App `tailor-education`
+(`rg-tailor-education`) when `AZURE_STATIC_WEB_APPS_API_TOKEN` is set in
+GitHub Actions secrets. Preview origin during cutover:
+
+`https://jolly-rock-0fa3c3e0f.7.azurestaticapps.net`
+
+Canonical DNS for `education.tailor.au` is managed at the domain registrar
+(`nameserver.net.au`). Point the `education` CNAME at the SWA default host
+and add the SWA `asuid.education` TXT validation record, then bind the custom
+domain on the Static Web App. Keep `spark.tailorai.au` Pages deploy until that
+origin is healthy. Do not commit deployment secrets into this repository.
+GitHub repository rename remains an owner-controlled operation.
