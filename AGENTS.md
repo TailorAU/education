@@ -12,9 +12,11 @@ the promise **“Education shaped around the individual.”**
 Local clone: `C:\tailor_OS\Spark`.
 
 The product agent may ship the family PWA and school/centre frontend, maintain
-builds and tests, and file GTM context. It must not draft outreach, press send,
-publish PII, alter DNS, rename the GitHub repository, or bypass owner approval
-for legal, billing, privacy, or security decisions.
+builds and tests, file GTM context, and execute canonical-domain cutover for
+`education.tailor.au` — including DNS, hosting configuration, and deployment of
+the unified static export when credentials or CI access are available. It must
+not draft outreach, press send, publish PII, rename the GitHub repository, or
+bypass owner approval for legal, billing, privacy, or security decisions.
 
 Use `Refs #N` only. Never place real child or family data, credentials, tokens,
 or print artifacts in source control or issues.
@@ -38,14 +40,16 @@ exclude `app/CNAME`.
 
 ## Transition constraints
 
-The direct family PWA remains deployed at `spark.tailorai.au` until canonical
-domain cutover. Do not change `app/CNAME` or the existing Pages workflow in a
-way that breaks that deployment.
+The intended unified domain is `education.tailor.au`. The product agent owns
+cutover of that domain: DNS, hosting, TLS, and deploying the unified export
+(`sites/education/out/`, with `/families/` synced from `app/`). Keep
+`spark.tailorai.au` serving the family PWA until cutover is verified; do not
+break `app/CNAME` or the Pages workflow before the new origin is healthy.
+GitHub repository rename remains an owner decision.
 
-The intended unified domain is `education.tailor.au`, but DNS, hosting
-configuration, deployment, and repository rename are human-controlled gates.
-Build-only CI must not grow a deployment step that depends on unavailable
-secrets.
+CI may add a deploy job for the unified export when the required hosting
+secrets or platform access are present. Do not commit those secrets into the
+repository.
 
 Public strings use Tailor Education. “Daily Spark” may remain only as a clear
 feature name. Internal `SPARK_*` globals, `spark.*` storage keys, cache naming,

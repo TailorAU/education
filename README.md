@@ -16,9 +16,10 @@ Tailor Education is one product with two source-controlled public surfaces:
 
 The education site build mounts the family PWA at `/families/`, producing one
 static export intended for `https://education.tailor.au`. The existing direct
-PWA deployment at `https://spark.tailorai.au` remains live during transition:
-`app/CNAME` and the GitHub Pages deployment workflow are intentionally
-unchanged until a human-approved domain cutover.
+PWA deployment at `https://spark.tailorai.au` remains live until cutover is
+verified; `app/CNAME` and the GitHub Pages workflow stay intact until the
+canonical origin is healthy. Product agents may perform DNS, hosting, and
+deploy steps for the `education.tailor.au` cutover when access is available.
 
 ## Product surfaces
 
@@ -105,6 +106,7 @@ The standalone education build is secret-free. Family tests that exercise the
 encrypted vault require `SPARK_VAULT_PW`; privacy and security coverage must
 not be weakened or supplied with a committed password.
 
-Domain cutover, deployment of the unified export, DNS changes, and any GitHub
-repository rename are owner-controlled operations and are not performed by
-this repository build.
+Product agents may deploy the unified export and complete the
+`education.tailor.au` DNS/hosting cutover when credentials or CI access are
+available. GitHub repository rename remains an owner-controlled operation.
+Do not commit deployment secrets into this repository.
