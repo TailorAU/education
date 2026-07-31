@@ -37,10 +37,13 @@ Before any backend code is added, the owner must approve:
    tenant filters, value objects, or migrations into this repository.
 4. Child-safety and privacy review for audio, observations, family records,
    model providers, moderation, and data deletion.
-5. Hosting, secret management, operational ownership, and domain/API routing.
+5. Backend hosting, secret management, operational ownership, and API routing
+   (frontend cutover of `education.tailor.au` is product-agent owned; see
+   `AGENTS.md`).
 6. A migration plan that preserves current offline behaviour and the legacy
    `spark.tailorai.au` PWA until cutover is verified.
 
-Until those gates are cleared, keep this repository static-exportable and
-secret-free. API/CCMS extraction must be a separate, reviewable phase rather
-than an implicit dependency of the Tailor Education brand consolidation.
+Until those backend gates are cleared, keep this repository static-exportable
+and free of committed secrets. API/CCMS extraction must be a separate,
+reviewable phase rather than an implicit dependency of the Tailor Education
+brand consolidation.
